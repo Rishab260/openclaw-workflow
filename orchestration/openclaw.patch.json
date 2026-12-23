@@ -278,6 +278,12 @@
       "duckduckgo": {
         "enabled": false
       },
+      "lossless-claw": {
+        "enabled": true,
+        "hooks": {
+          "allowConversationAccess": true
+        }
+      },
       "searxng": {
         "enabled": true,
         "config": {

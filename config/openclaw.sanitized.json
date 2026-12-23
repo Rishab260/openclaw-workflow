@@ -407,7 +407,10 @@
         "enabled": true
       },
       "lossless-claw": {
-        "enabled": true
+        "enabled": true,
+        "hooks": {
+          "allowConversationAccess": true
+        }
       },
       "atlassian": {
         "enabled": true
