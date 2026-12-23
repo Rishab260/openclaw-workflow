@@ -19,7 +19,7 @@
           "github-copilot/gpt-6-luna"
         ]
       },
-      "decisionModel": "clawrouter/openai/gpt-6-luna",
+      "decisionModel": "github-copilot/gpt-6-luna",
       "fastModeDefault": false,
       "params": {
         "cacheRetention": "short"
@@ -49,7 +49,7 @@
             "github-copilot/gpt-6-luna"
           ]
         },
-        "decisionModel": "clawrouter/openai/gpt-6-luna",
+        "decisionModel": "github-copilot/gpt-6-luna",
         "subagents": {
           "model": "github-copilot/gpt-6.3-astra",
           "allowAgents": [

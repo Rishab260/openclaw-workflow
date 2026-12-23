@@ -11,6 +11,7 @@
           "github-copilot/gpt-6-luna"
         ]
       },
+      "decisionModel": "github-copilot/gpt-6-luna",
       "fastModeDefault": false,
       "params": {
         "cacheRetention": "short"
@@ -257,6 +258,7 @@
             "github-copilot/gpt-6-luna"
           ]
         },
+        "decisionModel": "github-copilot/gpt-6-luna",
         "subagents": {
           "allowAgents": [
             "manager"
