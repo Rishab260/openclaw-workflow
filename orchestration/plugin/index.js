@@ -79,6 +79,7 @@ const ALLOWED_MODELS = {
     "github-copilot/gemini-helium",
   ]),
   "team-coach": new Set(["github-copilot/gemini-helium"]),
+  "local-assistant": new Set(["ollama/gemma4:e4b"]),
 };
 
 export function extractTicketId(text) {

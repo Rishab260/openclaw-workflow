@@ -6,7 +6,9 @@ Raw Mermaid source is also available in [`workflow.mmd`](./workflow.mmd).
 ```mermaid
 flowchart TD
     %% Entry Points
-    TG["Telegram / Talk"] --> MAIN["main (gpt-6.3-astra, allowAgents: manager)"]
+    TG["Telegram"] --> LOCAL["local-assistant (ollama/gemma4:e4b, local read-only + vision)"]
+    LOCAL -.->|"engineering tasks"| S1
+    TALK["Desktop / Talk"] --> MAIN["main (gpt-6.3-astra, allowAgents: manager, local-assistant)"]
     MAIN -.->|"engineering tasks"| S1
     REQ["Engineering Request"] --> S1
 
@@ -69,7 +71,7 @@ flowchart TD
     classDef qa fill:#15803d,stroke:#4ade80,color:#f0fdf4
     classDef coach fill:#991b1b,stroke:#f87171,color:#fef2f2
 
-    class TG,REQ,MAIN,DONE entry
+    class TG,TALK,REQ,MAIN,LOCAL,DONE entry
     class S1 manager
     class ROUTER router
     class S3,SE1,SE2,DE,S5,S8 impl
@@ -85,6 +87,7 @@ flowchart TD
 - **Internet grounding:** `group:web` (`web_search` via self-hosted `searxng` at `http://127.0.0.1:8888` + `web_fetch`) is enabled for `main`, `manager`, and all 10 engineering subagents (`team-coach` remains tool-less). Cache repeated docs under `orchestration/doc-cache/`.
 - **Mechanical enforcement & observability:** Native OpenClaw plugin `orchestration-guard` (`orchestration/plugin/`) mechanically enforces isolated worktrees on writers, CI gate evidence before review/QA, the build-engineer 2-retry cap, and roster model allowlists via `before_tool_call`, while logging metadata to `orchestration/telemetry.jsonl`. Inspect with `uv run --script orchestration/metrics.py [--repo <path>]`.
 - **Batch & background lanes:** Prepare or submit non-urgent tickets with `uv run --script orchestration/lanes.py submit <ticket.json> [--dry-run]` (uses `OPENAI_API_KEY` / `GEMINI_API_KEY` only on live submit).
+- **Local assistant (`local-assistant`):** Runs `ollama/gemma4:e4b` (`num_ctx: 32768`, `keep_alive: "10m"`, zero cloud fallback, hard read-only + SearXNG + vision). Handles Telegram prompts directly and delegates engineering tasks to `manager`; also callable opt-in by `main` and `manager` for offline Q&A or pre-digesting logs/screenshots.
 - **OpenAI input cap:** `250,000` tokens (`default_openai` window `272,000`); oversize payloads reroute via `[gemini-4-carbon (200K), gemini-helium (983K)]`.
 - **Escalations:**
   - `manager`: `gemini-helium` -> `gemini-4-neon` (failed multi-ticket decomposition)

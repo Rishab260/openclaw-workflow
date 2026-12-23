@@ -37,5 +37,6 @@ OpenClaw calls GitHub Copilot directly.
 - Both lanes need direct provider API keys (`OPENAI_API_KEY` / `GEMINI_API_KEY`). Use `orchestration/lanes.py prepare <ticket.json>` or `lanes.py submit <ticket.json> [--dry-run]` to generate/submit JSONL batch or background jobs.
 - Internet grounding (`group:web`: `web_search` via self-hosted SearXNG at `http://127.0.0.1:8888` + `web_fetch`) is enabled for `main`, `manager`, and all 10 engineering subagents (`team-coach` remains advisory/tool-less). Cache repeated documentation lookups under `orchestration/doc-cache/`.
 
-## Local triage
-`router.py ticket.json --triage` asks a local Ollama model. It can add specialists, never remove them.
+## Local triage & local assistant
+- `router.py ticket.json --triage` asks local Ollama (`gemma4:latest`). It can add specialists, never remove them.
+- `local-assistant` (`ollama/gemma4:e4b`, `num_ctx: 32768`, `keep_alive: "10m"`, strictly read-only + SearXNG + vision, zero cloud fallback) handles Telegram channel prompts and optional offline/local log or doc pre-digestion, delegating engineering tasks to `manager`. Kept out of Stages 2–9.

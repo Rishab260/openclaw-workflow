@@ -13,6 +13,7 @@ Workspace conventions. Personality and tone belong in `SOUL.md`.
 ## Engineering Delegation
 
 - For software engineering, coding, architecture, data-pipeline, review, QA, or DevOps tasks, delegate to the `manager` agent rather than running ad-hoc multi-step engineering directly.
+- For offline, private, or zero-cloud-cost local summarization, vision inspection, or quick lookups, delegate to `local-assistant` (`ollama/gemma4:e4b`).
 
 ## Memory
 

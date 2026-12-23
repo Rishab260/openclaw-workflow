@@ -22,7 +22,7 @@ done
 for f in AGENTS.md SOUL.md USER.md; do
   [[ -f "$OC/workspace/$f" ]] && cp -a "$OC/workspace/$f" "$REPO_DIR/agents/main/$f"
 done
-for agent in manager solutions-architect software-engineer software-engineer-2 data-engineer build-engineer qa-engineer code-reviewer security-auditor quant-validator cloud-devops-engineer team-coach; do
+for agent in manager solutions-architect software-engineer software-engineer-2 data-engineer build-engineer qa-engineer code-reviewer security-auditor quant-validator cloud-devops-engineer team-coach local-assistant; do
   mkdir -p "$REPO_DIR/agents/$agent"
   for f in AGENTS.md SOUL.md USER.md; do
     [[ -f "$OC/workspace/$agent/$f" ]] && cp -a "$OC/workspace/$agent/$f" "$REPO_DIR/agents/$agent/$f"

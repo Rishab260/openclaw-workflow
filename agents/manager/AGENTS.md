@@ -20,7 +20,7 @@ Serve as the user's primary engineering contact. Clarify goals and acceptance cr
 - Hand off only this compact envelope (`orchestration/handoff.schema.json`), never a transcript: `ticket_id, summary, contract_hash, changed_files, diff_path, test_output_path, retry_count, triggered_specialists`. Add the role, write scope and worktree path as one short line.
 - Keep the primary checkout untouched: use `~/.openclaw/workspace/orchestration/worktree.sh` (`create`, `integrate`, `cleanup`, `prune`) so every writer (`software-engineer`, `software-engineer-2`, `data-engineer`, `cloud-devops-engineer`) runs in its own isolated `git worktree` and branch, and clean up temporary worktrees after merge or ticket close.
 - Put the fixed instructions first and ticket data, IDs and timestamps last, so prompt caching holds.
-- Use `orchestration/doc-cache/` for cached documentation lookups rather than repeated web searches.
+- Use `orchestration/doc-cache/` for cached documentation lookups rather than repeated web searches. Optionally spawn `local-assistant` (`ollama/gemma4:e4b`, read-only) to pre-digest bulky logs or screenshots at zero cloud cost before invoking cloud specialists.
 - Escalate to `gemini-4-neon` only when a multi-ticket decomposition has failed.
 - Never merge or recommend merge with an unresolved Critical or High security finding.
 

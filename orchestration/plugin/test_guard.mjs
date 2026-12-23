@@ -72,3 +72,13 @@ test("extracts ticket IDs and retry counts", () => {
   assert.equal(extractTicketId("Reviewing MT-108"), "MT-108");
   assert.equal(extractRetryCount('{"build_retry_count": 3}'), 3);
 });
+
+test("allows manager spawning local-assistant with ollama/gemma4:e4b", () => {
+  const res = evaluateManagerSpawn({
+    agentId: "local-assistant",
+    model: "ollama/gemma4:e4b",
+    task: "Summarize the CI failure log in /tmp/MT-5.log",
+  });
+  assert.equal(res.allowed, true);
+  assert.equal(res.ticketId, "MT-5");
+});

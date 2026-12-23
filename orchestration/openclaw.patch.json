@@ -261,11 +261,44 @@
         "decisionModel": "",
         "subagents": {
           "allowAgents": [
-            "manager"
+            "manager",
+            "local-assistant"
           ]
         },
         "models": {
           "anthropic/claude-opus-5-5": null
+        }
+      },
+      "local-assistant": {
+        "model": {
+          "primary": "ollama/gemma4:e4b",
+          "fallbacks": []
+        },
+        "thinkingDefault": "off",
+        "fastModeDefault": false,
+        "subagents": {
+          "allowAgents": [
+            "manager"
+          ]
+        },
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "group:web",
+            "view_image",
+            "sessions_spawn",
+            "session_status",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process",
+            "browser"
+          ]
         }
       }
     }
@@ -350,6 +383,48 @@
       }
     }
   },
+  "models": {
+    "providers": {
+      "ollama": {
+        "baseUrl": "http://127.0.0.1:11434",
+        "apiKey": "ollama-local",
+        "api": "ollama",
+        "timeoutSeconds": 300,
+        "models": [
+          {
+            "id": "gemma4:e4b",
+            "name": "gemma4:e4b",
+            "reasoning": false,
+            "input": [
+              "text",
+              "image"
+            ],
+            "cost": {
+              "input": 0,
+              "output": 0,
+              "cacheRead": 0,
+              "cacheWrite": 0
+            },
+            "contextWindow": 32768,
+            "maxTokens": 4096,
+            "params": {
+              "num_ctx": 32768,
+              "keep_alive": "10m"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "bindings": [
+    {
+      "agentId": "local-assistant",
+      "match": {
+        "channel": "telegram",
+        "accountId": "default"
+      }
+    }
+  ],
   "tools": {
     "sessions": {
       "visibility": "tree"
