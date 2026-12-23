@@ -1,0 +1,32 @@
+# Single source of truth for the agent roster. Model ids are OpenClaw refs under `provider`.
+owner: rishab.zenner
+provider: github-copilot
+service_tier: standard        # no fast / ultrafast / persistent; global endpoints only
+context:
+  openai_soft_input_cap: 250000
+  # Input windows of the Copilot route (`openclaw models list --all`). Direct Google/Vertex windows are 1M.
+  input_windows: {gemini-helium: 983000, gemini-4-hydrogen: 983000, gemini-4-carbon: 200000, gemini-4-neon: 200000, default_openai: 272000}
+  oversize_route: [gemini-4-carbon, gemini-helium]   # first one whose window fits
+limits: {max_retries: 2, review_batch_window_seconds: 300, coach_pr_bounces: 3}
+agents:
+  manager:               {model: gemini-helium, effort: medium, escalation: [{model: gemini-4-neon, effort: medium, when: failed_multi_ticket_decomposition}]}
+  solutions-architect:   {model: gemini-4-carbon, effort: medium, event_driven: true, read_only: true, escalation: [{model: gpt-6.3-astra, effort: medium}],
+                          triggers: [new_service_or_module, schema_or_api_contract_change, third_party_integration, performance_scaling_redesign]}
+  software-engineer:     {model: gpt-6.2-sol, effort: medium, isolated_git_worktree: true, escalation: [{effort: medium, at_retry: 1}, {effort: high, at_retry: 2}, {model: gpt-6.3-astra, effort: medium, at_retry: 3}]}
+  software-engineer-2:   {model: gpt-6.1-terra, effort: low, isolated_git_worktree: true, escalation: [{effort: medium, at_retry: 1}, {model: gpt-6.2-sol, effort: medium, at_retry: 2}]}
+  data-engineer:         {model: gpt-6.2-sol, effort: medium, isolated_git_worktree: true, escalation: [{model: gpt-6.3-astra, effort: medium, at_retry: 2}]}
+  build-engineer:        {model: gpt-6-luna, effort: low, max_retries: 2, no_publishing: true, reuses_ticket_worktree: true}
+  qa-engineer:           {model: gemini-helium, effort: medium, escalation: [{model: gemini-4-carbon, effort: medium, at_retry: 2}]}
+  code-reviewer:         {model: gemini-4-carbon, effort: medium, read_only: true}
+  security-auditor:      {model: gpt-6.2-sol, effort: medium, event_driven: true, read_only: true, blocks_merge_on: [critical, high], escalation: [{model: gemini-4-carbon, effort: medium}],
+                          triggers: [auth_changes, billing_changes, api_key_handling, database_queries, third_party_dependencies]}
+  quant-validator:       {model: gemini-4-carbon, effort: medium, event_driven: true, read_only: true, escalation: [{model: gpt-6.3-astra, effort: medium}],
+                          triggers: [financial_formulas, xbrl_metric_mappings, simulation_or_screener_logic]}
+  cloud-devops-engineer: {model: gpt-6.2-sol, effort: medium, event_driven: true, isolated_git_worktree: true, no_unapproved_prod_changes: true,
+                          triggers: [infra_or_container_change, ci_cd_pipeline_change, staging_or_rollback_plan, monitoring_or_alerting]}
+  team-coach:            {model: gemini-helium, effort: medium, event_driven: true, advisory_only: true,
+                          triggers: [stalled_loop, retry_limit_hit, pr_bounced_3_plus, token_spike_without_passing_test]}
+lanes:   # need direct OpenAI / Google API keys; Copilot has no batch, flex or background tier
+  batch: [data_quality_report, regression_sweep, golden_xbrl_tests]
+  background: [nonurgent_ci_fix, async_refactor]
+triage: {ollama_url: "http://127.0.0.1:11434", model: "gemma4:latest"}

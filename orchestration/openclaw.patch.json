@@ -1,0 +1,359 @@
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "fallbacks": [
+          "github-copilot/gemini-helium"
+        ]
+      },
+      "utilityModel": {
+        "fallbacks": [
+          "github-copilot/gpt-6-luna"
+        ]
+      },
+      "fastModeDefault": false,
+      "params": {
+        "cacheRetention": "short"
+      }
+    },
+    "entries": {
+      "manager": {
+        "model": {
+          "primary": "github-copilot/gemini-helium",
+          "fallbacks": []
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false
+      },
+      "solutions-architect": {
+        "model": {
+          "primary": "github-copilot/gemini-4-carbon",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "group:web",
+            "github_read",
+            "github_search",
+            "deep_research",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process"
+          ]
+        }
+      },
+      "software-engineer": {
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "software-engineer-2": {
+        "model": {
+          "primary": "github-copilot/gpt-6.1-terra",
+          "fallbacks": [
+            "github-copilot/gpt-6.2-sol"
+          ]
+        },
+        "thinkingDefault": "low",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "data-engineer": {
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "deep_research",
+            "skill_workshop"
+          ]
+        }
+      },
+      "build-engineer": {
+        "model": {
+          "primary": "github-copilot/gpt-6-luna",
+          "fallbacks": []
+        },
+        "thinkingDefault": "low",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "qa-engineer": {
+        "model": {
+          "primary": "github-copilot/gemini-helium",
+          "fallbacks": [
+            "github-copilot/gemini-4-carbon"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "browser",
+            "skill_workshop"
+          ]
+        }
+      },
+      "code-reviewer": {
+        "model": {
+          "primary": "github-copilot/gemini-4-carbon",
+          "fallbacks": []
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "group:web",
+            "github_read",
+            "github_search",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process"
+          ]
+        }
+      },
+      "security-auditor": {
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/gemini-4-carbon"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "group:web",
+            "github_read",
+            "github_search",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process"
+          ]
+        }
+      },
+      "quant-validator": {
+        "model": {
+          "primary": "github-copilot/gemini-4-carbon",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "exec",
+            "process",
+            "group:web",
+            "github_read",
+            "github_search",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch"
+          ]
+        }
+      },
+      "cloud-devops-engineer": {
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": []
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "team-coach": {
+        "model": {
+          "primary": "github-copilot/gemini-helium",
+          "fallbacks": []
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false
+      },
+      "main": {
+        "model": {
+          "fallbacks": [
+            "github-copilot/gemini-helium"
+          ]
+        },
+        "utilityModel": {
+          "fallbacks": [
+            "github-copilot/gpt-6-luna"
+          ]
+        },
+        "subagents": {
+          "allowAgents": [
+            "manager"
+          ]
+        },
+        "models": {
+          "anthropic/claude-opus-5-5": null
+        }
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "enabled": false
+      },
+      "duckduckgo": {
+        "enabled": false
+      },
+      "searxng": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "baseUrl": "http://127.0.0.1:8888",
+            "language": "en"
+          }
+        }
+      },
+      "web-readability": {
+        "enabled": true
+      },
+      "workboard": {
+        "enabled": true
+      },
+      "deep-research": {
+        "enabled": true
+      },
+      "github": {
+        "enabled": true
+      },
+      "policy": {
+        "enabled": true,
+        "config": {
+          "enabled": true
+        }
+      },
+      "active-memory": {
+        "enabled": true,
+        "config": {
+          "enabled": true,
+          "mode": "escalate",
+          "agents": [
+            "main",
+            "manager"
+          ],
+          "model": "github-copilot/gemini-helium",
+          "thinking": "low",
+          "fastMode": false,
+          "promptStyle": "balanced"
+        }
+      },
+      "agent-guidance": {
+        "enabled": true,
+        "config": {
+          "directory": "/home/rishab/.openclaw/guidance",
+          "agents": [
+            "manager",
+            "solutions-architect",
+            "software-engineer",
+            "software-engineer-2",
+            "data-engineer",
+            "build-engineer",
+            "qa-engineer",
+            "code-reviewer",
+            "security-auditor",
+            "quant-validator",
+            "cloud-devops-engineer"
+          ],
+          "append": [
+            "TEAM_GUIDANCE.md"
+          ]
+        }
+      }
+    }
+  },
+  "tools": {
+    "sessions": {
+      "visibility": "tree"
+    },
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "searxng"
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  }
+}

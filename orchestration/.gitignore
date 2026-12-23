@@ -1,0 +1,6 @@
+doc-cache/*
+!doc-cache/.gitkeep
+__pycache__/
+*.pyc
+telemetry.jsonl
+batches/

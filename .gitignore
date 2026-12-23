@@ -1,0 +1,13 @@
+**/__pycache__/
+*.pyc
+orchestration/doc-cache/*
+!orchestration/doc-cache/.gitkeep
+orchestration/telemetry.jsonl
+orchestration/batches/
+services/searxng/settings.yml
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.env
+.env.*

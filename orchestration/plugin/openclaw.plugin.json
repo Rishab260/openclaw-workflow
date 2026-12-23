@@ -1,0 +1,19 @@
+{
+  "id": "orchestration-guard",
+  "name": "Orchestration Guard & Telemetry",
+  "description": "Mechanically enforces OpenClaw engineering pipeline rules (worktrees, CI gates, build retry cap, roster models) on manager subagent spawns and logs structured per-ticket telemetry.",
+  "activation": {
+    "onStartup": true
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "telemetryPath": { "type": "string" },
+      "enforceWorktrees": { "type": "boolean" },
+      "enforceReviewGates": { "type": "boolean" },
+      "enforceBuildRetryCap": { "type": "boolean" },
+      "enforceRosterModels": { "type": "boolean" }
+    }
+  }
+}

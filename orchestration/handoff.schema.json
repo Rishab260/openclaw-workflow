@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manager handoff envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["ticket_id", "summary", "contract_hash", "changed_files", "diff_path", "test_output_path", "retry_count", "triggered_specialists"],
+  "properties": {
+    "ticket_id": {"type": "string", "minLength": 1, "maxLength": 64},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 600},
+    "contract_hash": {"type": "string", "pattern": "^(sha256:[0-9a-f]{64})?$"},
+    "changed_files": {"type": "array", "maxItems": 200, "uniqueItems": true, "items": {"type": "string", "maxLength": 300}},
+    "diff_path": {"type": "string", "maxLength": 400},
+    "test_output_path": {"type": "string", "maxLength": 400},
+    "retry_count": {"type": "integer", "minimum": 0, "maximum": 10},
+    "triggered_specialists": {"type": "array", "uniqueItems": true, "items": {"enum": ["solutions-architect", "security-auditor", "quant-validator", "cloud-devops-engineer"]}}
+  }
+}

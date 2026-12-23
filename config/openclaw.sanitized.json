@@ -1,0 +1,605 @@
+{
+  "agents": {
+    "defaults": {
+      "workspace": "/home/rishab/.openclaw/workspace",
+      "systemAgent": {
+        "agentId": "main"
+      },
+      "model": {
+        "primary": "github-copilot/gpt-6.3-astra",
+        "fallbacks": [
+          "github-copilot/gemini-helium"
+        ]
+      },
+      "thinkingDefault": "medium",
+      "subagents": {},
+      "utilityModel": {
+        "primary": "github-copilot/gemini-helium",
+        "fallbacks": [
+          "github-copilot/gpt-6-luna"
+        ]
+      },
+      "decisionModel": "clawrouter/openai/gpt-6-luna",
+      "fastModeDefault": false,
+      "params": {
+        "cacheRetention": "short"
+      }
+    },
+    "ownership": "explicit",
+    "entries": {
+      "main": {
+        "name": "main",
+        "workspace": "/home/rishab/.openclaw/workspace",
+        "agentDir": "/home/rishab/.openclaw/agents/main/agent",
+        "identity": {
+          "name": "main",
+          "avatar": "<REDACTED_AVATAR_DATA_URI>"
+        },
+        "models": {},
+        "model": {
+          "primary": "github-copilot/gpt-6.3-astra",
+          "fallbacks": [
+            "github-copilot/gemini-helium"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "utilityModel": {
+          "primary": "github-copilot/gemini-helium",
+          "fallbacks": [
+            "github-copilot/gpt-6-luna"
+          ]
+        },
+        "decisionModel": "clawrouter/openai/gpt-6-luna",
+        "subagents": {
+          "model": "github-copilot/gpt-6.3-astra",
+          "allowAgents": [
+            "manager"
+          ]
+        }
+      },
+      "software-engineer": {
+        "name": "Software Engineer",
+        "workspace": "/home/rishab/.openclaw/workspace/software-engineer",
+        "agentDir": "/home/rishab/.openclaw/agents/software-engineer/agent",
+        "identity": {
+          "name": "Software Engineer"
+        },
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "manager": {
+        "name": "Manager Agent",
+        "workspace": "/home/rishab/.openclaw/workspace/manager",
+        "agentDir": "/home/rishab/.openclaw/agents/manager/agent",
+        "identity": {
+          "name": "Manager Agent"
+        },
+        "subagents": {
+          "allowAgents": [
+            "solutions-architect",
+            "software-engineer",
+            "software-engineer-2",
+            "data-engineer",
+            "build-engineer",
+            "qa-engineer",
+            "code-reviewer",
+            "security-auditor",
+            "quant-validator",
+            "cloud-devops-engineer",
+            "team-coach"
+          ]
+        },
+        "model": {
+          "primary": "github-copilot/gemini-helium",
+          "fallbacks": []
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false
+      },
+      "build-engineer": {
+        "name": "Build Engineer",
+        "workspace": "/home/rishab/.openclaw/workspace/build-engineer",
+        "agentDir": "/home/rishab/.openclaw/agents/build-engineer/agent",
+        "identity": {
+          "name": "Build Engineer"
+        },
+        "model": {
+          "primary": "github-copilot/gpt-6-luna",
+          "fallbacks": []
+        },
+        "thinkingDefault": "low",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "qa-engineer": {
+        "name": "QA Engineer",
+        "workspace": "/home/rishab/.openclaw/workspace/qa-engineer",
+        "agentDir": "/home/rishab/.openclaw/agents/qa-engineer/agent",
+        "identity": {
+          "name": "QA Engineer"
+        },
+        "model": {
+          "primary": "github-copilot/gemini-helium",
+          "fallbacks": [
+            "github-copilot/gemini-4-carbon"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "browser",
+            "skill_workshop"
+          ]
+        }
+      },
+      "code-reviewer": {
+        "name": "Code Reviewer",
+        "workspace": "/home/rishab/.openclaw/workspace/code-reviewer",
+        "agentDir": "/home/rishab/.openclaw/agents/code-reviewer/agent",
+        "identity": {
+          "name": "Code Reviewer"
+        },
+        "model": {
+          "primary": "github-copilot/gemini-4-carbon",
+          "fallbacks": []
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "group:web",
+            "github_read",
+            "github_search",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process"
+          ]
+        }
+      },
+      "cloud-devops-engineer": {
+        "name": "Cloud DevOps Engineer",
+        "workspace": "/home/rishab/.openclaw/workspace/cloud-devops-engineer",
+        "agentDir": "/home/rishab/.openclaw/agents/cloud-devops-engineer/agent",
+        "identity": {
+          "name": "Cloud DevOps Engineer"
+        },
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": []
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "team-coach": {
+        "name": "Team Coach",
+        "workspace": "/home/rishab/.openclaw/workspace/team-coach",
+        "agentDir": "/home/rishab/.openclaw/agents/team-coach/agent",
+        "identity": {
+          "name": "Team Coach"
+        },
+        "model": {
+          "primary": "github-copilot/gemini-helium",
+          "fallbacks": []
+        },
+        "tools": {
+          "deny": [
+            "*"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false
+      },
+      "software-engineer-2": {
+        "name": "Software Engineer 2",
+        "workspace": "/home/rishab/.openclaw/workspace/software-engineer-2",
+        "agentDir": "/home/rishab/.openclaw/agents/software-engineer-2/agent",
+        "identity": {
+          "name": "Software Engineer 2"
+        },
+        "model": {
+          "primary": "github-copilot/gpt-6.1-terra",
+          "fallbacks": [
+            "github-copilot/gpt-6.2-sol"
+          ]
+        },
+        "thinkingDefault": "low",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "skill_workshop"
+          ]
+        }
+      },
+      "data-engineer": {
+        "name": "Data Engineer",
+        "workspace": "/home/rishab/.openclaw/workspace/data-engineer",
+        "agentDir": "/home/rishab/.openclaw/agents/data-engineer/agent",
+        "identity": {
+          "name": "Data Engineer"
+        },
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "group:fs",
+            "group:runtime",
+            "group:web",
+            "deep_research",
+            "skill_workshop"
+          ]
+        }
+      },
+      "solutions-architect": {
+        "name": "Software Solutions Architect",
+        "workspace": "/home/rishab/.openclaw/workspace/solutions-architect",
+        "agentDir": "/home/rishab/.openclaw/agents/solutions-architect/agent",
+        "identity": {
+          "name": "Software Solutions Architect"
+        },
+        "model": {
+          "primary": "github-copilot/gemini-4-carbon",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "group:web",
+            "github_read",
+            "github_search",
+            "deep_research",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process"
+          ]
+        }
+      },
+      "security-auditor": {
+        "name": "Security & Compliance Auditor",
+        "workspace": "/home/rishab/.openclaw/workspace/security-auditor",
+        "agentDir": "/home/rishab/.openclaw/agents/security-auditor/agent",
+        "identity": {
+          "name": "Security & Compliance Auditor"
+        },
+        "model": {
+          "primary": "github-copilot/gpt-6.2-sol",
+          "fallbacks": [
+            "github-copilot/gemini-4-carbon"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "group:web",
+            "github_read",
+            "github_search",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch",
+            "exec",
+            "process"
+          ]
+        }
+      },
+      "quant-validator": {
+        "name": "Quantitative / Financial Domain Validator",
+        "workspace": "/home/rishab/.openclaw/workspace/quant-validator",
+        "agentDir": "/home/rishab/.openclaw/agents/quant-validator/agent",
+        "identity": {
+          "name": "Quantitative / Financial Domain Validator"
+        },
+        "model": {
+          "primary": "github-copilot/gemini-4-carbon",
+          "fallbacks": [
+            "github-copilot/gpt-6.3-astra"
+          ]
+        },
+        "thinkingDefault": "medium",
+        "fastModeDefault": false,
+        "tools": {
+          "allow": [
+            "read",
+            "ls",
+            "exec",
+            "process",
+            "group:web",
+            "github_read",
+            "github_search",
+            "skill_workshop"
+          ],
+          "deny": [
+            "write",
+            "edit",
+            "apply_patch"
+          ]
+        }
+      }
+    }
+  },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        },
+        "enabled": false
+      },
+      "codex": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "telegram": {
+        "enabled": true
+      },
+      "tokenjuice": {
+        "enabled": true
+      },
+      "composio": {
+        "enabled": true
+      },
+      "lossless-claw": {
+        "enabled": true
+      },
+      "atlassian": {
+        "enabled": true
+      },
+      "composio-jira": {
+        "enabled": false
+      },
+      "clawrouter": {
+        "enabled": true
+      },
+      "meta": {
+        "enabled": true
+      },
+      "duckduckgo": {
+        "enabled": false
+      },
+      "searxng": {
+        "enabled": true,
+        "config": {
+          "webSearch": {
+            "baseUrl": "http://127.0.0.1:8888",
+            "language": "en"
+          }
+        }
+      },
+      "web-readability": {
+        "enabled": true
+      },
+      "workboard": {
+        "enabled": true
+      },
+      "deep-research": {
+        "enabled": true
+      },
+      "github": {
+        "enabled": true
+      },
+      "policy": {
+        "enabled": true,
+        "config": {
+          "enabled": true
+        }
+      },
+      "active-memory": {
+        "enabled": true,
+        "config": {
+          "enabled": true,
+          "mode": "escalate",
+          "agents": [
+            "main",
+            "manager"
+          ],
+          "model": "github-copilot/gemini-helium",
+          "thinking": "low",
+          "fastMode": false,
+          "promptStyle": "balanced"
+        }
+      },
+      "agent-guidance": {
+        "enabled": true,
+        "config": {
+          "directory": "/home/rishab/.openclaw/guidance",
+          "agents": [
+            "manager",
+            "solutions-architect",
+            "software-engineer",
+            "software-engineer-2",
+            "data-engineer",
+            "build-engineer",
+            "qa-engineer",
+            "code-reviewer",
+            "security-auditor",
+            "quant-validator",
+            "cloud-devops-engineer"
+          ],
+          "append": [
+            "TEAM_GUIDANCE.md"
+          ]
+        }
+      },
+      "orchestration-guard": {
+        "enabled": true
+      }
+    },
+    "enabled": true,
+    "slots": {
+      "contextEngine": "lossless-claw"
+    },
+    "load": {
+      "paths": [
+        "/home/rishab/.openclaw/workspace/orchestration/plugin"
+      ]
+    }
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "skillWorkshopPlugin": true,
+      "skillLibraryToolSplit": true
+    },
+    "lastTouchedVersion": "2026.12.13"
+  },
+  "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "<REDACTED_GATEWAY_TOKEN>"
+    }
+  },
+  "talk": {
+    "agentId": "main"
+  },
+  "channels": {
+    "telegram": {
+      "enabled": true,
+      "groups": {
+        "*": {
+          "requireMention": true,
+          "allowFrom": [
+            ""
+          ]
+        }
+      },
+      "botToken": "<REDACTED_TELEGRAM_BOT_TOKEN>"
+    }
+  },
+  "commands": {
+    "ownerAllowFrom": [
+      "<REDACTED_OWNER_ALLOW_FROM>"
+    ],
+    "plugins": true
+  },
+  "bindings": [
+    {
+      "agentId": "main",
+      "match": {
+        "channel": "telegram",
+        "accountId": "default"
+      }
+    }
+  ],
+  "mcp": {
+    "servers": {
+      "atlassian": {
+        "url": "https://mcp.atlassian.com/v2/mcp?tools=all",
+        "auth": "oauth",
+        "transport": "streamable-http"
+      }
+    }
+  },
+  "wizard": {
+    "lastRunAt": "2026-12-22T10:07:55.068Z",
+    "lastRunVersion": "2026.12.13",
+    "lastRunCommand": "doctor",
+    "lastRunMode": "local"
+  },
+  "skills": {
+    "entries": {
+      "coding-agent": {
+        "enabled": false
+      },
+      "openai-whisper-api": {
+        "enabled": false
+      },
+      "sherpa-onnx-tts": {
+        "enabled": false
+      },
+      "trello": {
+        "enabled": false
+      }
+    }
+  },
+  "auth": {
+    "profiles": {
+      "google:manual": {
+        "provider": "google",
+        "mode": "api_key"
+      }
+    }
+  },
+  "tools": {
+    "sessions": {
+      "visibility": "tree"
+    },
+    "web": {
+      "search": {
+        "enabled": true,
+        "provider": "searxng"
+      },
+      "fetch": {
+        "enabled": true
+      }
+    }
+  }
+}
